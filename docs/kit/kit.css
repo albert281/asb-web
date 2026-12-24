@@ -1,0 +1,125 @@
+/* Kit de aparatos fisicos. Las rutas de las imagenes (carpeta piezas) son relativas a este archivo.
+   Orden de capas de un aparato: mesa > carcasa > piel > desgaste > tornillos > panel (contenido). */
+@font-face{font-family:DSEG7;src:url(piezas/dseg7.woff2) format('woff2');font-display:block}
+*{box-sizing:border-box}
+body{margin:0;background:#504f4a}
+button,input{font:inherit}
+
+/* --- Mesa: la superficie sobre la que se apoya el aparato. La luz viene de arriba a la izquierda --- */
+.mesa{--uso:.75;--ambar:#ff953c;--letra:Archivo,Arial,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  min-height:100vh;overflow:hidden;padding:clamp(14px,3vw,44px) clamp(10px,3vw,44px) clamp(40px,5vw,72px);font-family:var(--letra);
+  background:radial-gradient(ellipse 90% 80% at 18% 0%,rgba(255,244,222,.34),transparent 70%),radial-gradient(ellipse at 100% 110%,rgba(0,0,0,.5),transparent 65%),url(piezas/mesa.webp) 0 0/256px}
+/* --ink tinta de la serigrafia, --surco linea grabada, --filo canto que recibe luz */
+.gris,.beige{--ink:#24221d;--surco:rgba(30,24,12,.3);--filo:rgba(255,255,255,.42)}
+.negro{--ink:#d9d5ca;--surco:rgba(0,0,0,.6);--filo:rgba(255,255,255,.1)}
+
+/* --- Carcasa: imagen de 400px con margen de 80px para la sombra; corte a 130px --- */
+.carcasa{position:relative;max-width:1290px;margin:0 auto;color:var(--ink)}
+.carcasa::before{content:'';position:absolute;inset:-80px;border:130px solid transparent;border-image:url(piezas/carcasa_gris.webp) 260 fill;pointer-events:none}
+.beige .carcasa::before{border-image-source:url(piezas/carcasa_beige.webp)}
+.negro .carcasa::before{border-image-source:url(piezas/carcasa_negro.webp)}
+.piel,.desgaste{position:absolute;inset:0;border-radius:20px;pointer-events:none}
+.piel{background:radial-gradient(ellipse 75% 60% at 16% 0%,rgba(255,250,235,.2),transparent 75%),linear-gradient(155deg,transparent 45%,rgba(20,14,4,.15)),url(piezas/grano.webp) 0 0/256px}
+.desgaste{background:url(piezas/desgaste.webp) 0 0/100% 100%;opacity:var(--uso)}
+@media(max-width:700px){.desgaste{background-size:1640px 100%}}     /* en vertical, sin estrecharla: se verian vetas */
+.panel{position:relative;display:flex;flex-direction:column;gap:30px;padding:clamp(34px,3vw,40px) clamp(16px,3.2vw,46px) clamp(38px,3.4vw,46px)}
+.fila{display:flex;flex-wrap:wrap;gap:30px}
+.tornillo{position:absolute;width:40px;height:40px;background:url(piezas/tornillo.webp) 0 0/160px 40px;pointer-events:none}
+.tornillo.si{left:2px;top:2px}.tornillo.sd{right:2px;top:2px;background-position:-40px 0}.tornillo.ii{left:2px;bottom:2px;background-position:-80px 0}.tornillo.id{right:2px;bottom:2px;background-position:-120px 0}
+/* Frontal de aluminio cepillado atornillado sobre la carcasa (opcional) */
+.frontal{position:relative;border-radius:7px;color:#24221d;--ink:#24221d;--surco:rgba(20,18,14,.34);--filo:rgba(255,255,255,.55);background:url(piezas/aluminio.webp) 0 0/512px,linear-gradient(100deg,#c9c7c0,#dcdad3 22%,#c2c0b8 48%,#d3d1ca 72%,#b5b3ab);box-shadow:inset 1px 1px 0 rgba(255,255,255,.7),inset -1px -1px 0 rgba(0,0,0,.28),1px 2px 3px rgba(0,0,0,.4),3px 6px 10px rgba(0,0,0,.22)}
+
+/* --- Serigrafia y grabados --- */
+.rotulo{margin:0;font:600 11px/1.3 var(--letra);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);opacity:.88}
+.marca{margin:0;font:600 25px/1.1 var(--letra);letter-spacing:-.01em;opacity:.9}
+.etiqueta{font:600 13px/1.25 var(--letra);color:var(--ink)}
+.modulo{position:relative;min-width:0;border-radius:9px;padding:18px 18px 20px;border:1px solid var(--surco);box-shadow:inset 1px 1px 0 var(--filo),1px 1px 0 var(--filo)}
+.rejilla{min-height:55px;background:radial-gradient(circle,#100e0b 0 1.9px,rgba(16,14,11,.55) 2.4px,transparent 2.9px) 0 0/11px 11px round,radial-gradient(circle at 57% 60%,var(--filo) 0 2.6px,transparent 3.2px) 0 0/11px 11px round}
+
+/* --- Marco de pantalla: va POR ENCIMA del contenido y proyecta su sombra real sobre el cristal --- */
+.marco{position:relative;padding:14px;min-width:0}
+.marco::after{content:'';position:absolute;inset:-20px;border:56px solid transparent;border-image:url(piezas/marco.webp) 112 fill;pointer-events:none;z-index:4}
+.marco>.cristal{position:absolute;inset:12px;border-radius:5px;pointer-events:none;z-index:3;background:linear-gradient(128deg,rgba(255,252,240,.085),rgba(255,252,240,.02) 34%,transparent 52%),url(piezas/cristal.webp) 50% 50%/cover}
+.oled,.lcd{height:100%;border-radius:5px;padding:clamp(18px,2vw,28px)}
+.oled{background:linear-gradient(150deg,#161513,#0b0a09 45%,#080807);color:#b5aea1;font-family:var(--mono);font-size:13px}
+.oled strong{font-weight:500;color:#ece6da}
+.lcd{background:linear-gradient(155deg,#a9ae94,#969c81 55%,#888e74);color:#1a1d12;font-weight:600;font-size:13px}
+.apagado .oled>*,.apagado .lcd>*{opacity:0}.oled>*,.lcd>*{transition:opacity .35s}
+/* Digitos de 7 segmentos con los segmentos apagados apenas visibles (data-f = la misma cadena con todo ochos) */
+.seg{position:relative;display:inline-block;font-family:DSEG7,monospace;font-weight:400;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.seg::before{content:attr(data-f);position:absolute;inset:0;opacity:.055;text-shadow:none}
+.oled .seg{color:var(--ambar);text-shadow:0 0 14px rgba(255,120,40,.38)}
+.lcd .seg{text-shadow:2px 2.5px 1.5px rgba(30,34,18,.26)}     /* el liquido proyecta sombra sobre el fondo */
+
+/* --- Barras de LED. --v = 0..1, --p = marca de referencia 0..1 --- */
+.columna{position:relative;display:block;width:100%;height:220px;background:repeating-linear-gradient(0deg,rgba(255,150,80,.05) 0 3px,transparent 3px 4px)}
+.columna::before{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--v,0)*100%);transition:height .3s;background:repeating-linear-gradient(0deg,transparent 0 3px,#0b0a09 3px 4px),linear-gradient(90deg,#e8731c,#ff9436 30% 70%,#e8731c);box-shadow:0 0 16px rgba(255,115,35,.2)}
+.columna::after{content:'';position:absolute;left:0;right:0;bottom:calc(var(--p,-1)*100%);height:2px;background:#ece6da;box-shadow:0 0 0 1.5px #0b0a09;opacity:var(--ver,1)}
+.vu{position:relative;width:11px;height:150px;padding:2px;border-radius:2px;background:#0c0b0a;box-shadow:inset 0 1px 2px #000,1px 1px 0 var(--filo),0 0 0 1px rgba(0,0,0,.35)}
+.vu::before,.vu::after{content:'';position:absolute;left:2px;right:2px;bottom:2px}
+.vu::before{top:2px;background:repeating-linear-gradient(0deg,#2a1a12 0 5px,#0c0b0a 5px 7px)}
+.vu::after{height:calc(var(--v,0)*(100% - 4px));transition:height .2s;background:repeating-linear-gradient(0deg,#f98a2e 0 5px,#0c0b0a 5px 7px)}
+
+/* --- Teclas: imagen de 200x130 con margen de 18px; corte a 34px --- */
+.tecla{position:relative;isolation:isolate;cursor:pointer;border:0;background:none;min-height:52px;padding:8px 14px;color:var(--ink);font:600 13px/1.2 var(--letra);letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:12px}
+.tecla::before{content:'';position:absolute;inset:-18px;border:34px solid transparent;border-image:url(piezas/tecla_gris_0.webp) 68 fill;z-index:-1;pointer-events:none}
+.tecla::after{content:'';position:absolute;inset:4px;border-radius:6px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 75% at 50% 48%,rgba(255,255,255,.13),transparent 70%),radial-gradient(ellipse,transparent 62%,rgba(66,46,16,.16))}
+.tecla[aria-pressed=true]::before,.tecla:active::before{border-image-source:url(piezas/tecla_gris_1.webp)}
+.beige .tecla::before{border-image-source:url(piezas/tecla_beige_0.webp)}.beige .tecla[aria-pressed=true]::before,.beige .tecla:active::before{border-image-source:url(piezas/tecla_beige_1.webp)}
+.negro .tecla::before,.mesa .tecla.oscura::before{border-image-source:url(piezas/tecla_negro_0.webp)}.negro .tecla[aria-pressed=true]::before,.negro .tecla:active::before,.mesa .tecla.oscura[aria-pressed=true]::before,.mesa .tecla.oscura:active::before{border-image-source:url(piezas/tecla_negro_1.webp)}
+.mesa .tecla.oscura{color:#ded9cd}
+.mesa .tecla.accion{color:#fff4e6}.mesa .tecla.accion::before{border-image-source:url(piezas/tecla_naranja_0.webp)}.mesa .tecla.accion[aria-pressed=true]::before,.mesa .tecla.accion:active::before{border-image-source:url(piezas/tecla_naranja_1.webp)}
+
+/* --- Pulsador redondo con aro cromado (imagen de 120px, aro de 72px) --- */
+.boton{position:relative;width:72px;height:72px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer;color:#fff4e6}
+.boton::before{content:'';position:absolute;inset:-24px;background:url(piezas/boton.webp) 0 0/240px 120px;pointer-events:none}
+.boton[aria-pressed=true]::before,.boton:active::before{background-position:-120px 0}
+.boton>*{position:relative;display:block;margin:auto}
+
+/* --- LED y palanca --- */
+.led{display:inline-block;flex:none;width:24px;height:24px;margin:-6px;background:url(piezas/led.webp) 0 0/48px 24px}
+.led.on,[aria-pressed=true]>.led{background-position:-24px 0;filter:drop-shadow(0 0 4px rgba(255,120,40,.55))}
+.apagado .led.led{background-position:0 0;filter:none}
+.palanca{position:relative;cursor:pointer;border:0;padding:0;background:none;width:56px;height:66px}
+.palanca::before{content:'';position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;background:url(piezas/palanca.webp) 0 0/300px 150px;pointer-events:none}
+.palanca[aria-pressed=true]::before{background-position:-150px 0}
+
+/* --- Perilla. --d diametro util (aro exterior), --a angulo de la marca --- */
+.perilla{--d:132px;position:relative;width:var(--d);height:var(--d);border-radius:50%}
+.perilla::before{content:'';position:absolute;inset:calc(var(--d)*-.2576);background:url(piezas/perilla_lisa.webp) 50%/100% 100%;pointer-events:none}
+.perilla.negra::before{background-image:url(piezas/perilla_negra.webp)}
+.perilla i{position:absolute;inset:0;transform:rotate(var(--a,0deg));pointer-events:none}
+.perilla i::before{content:'';position:absolute;left:50%;top:13.6%;width:3.2%;height:18%;margin-left:-1.6%;border-radius:9px;background:#b04a20;box-shadow:inset 0 0 1px rgba(60,16,0,.7)}
+.perilla.negra i::before{top:11%;height:24%;background:#e6dfce;box-shadow:inset 0 0 1px rgba(0,0,0,.6)}
+.perilla input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab}
+
+/* --- Fader vertical de 56x200. --v = 0..1 --- */
+.fader{position:relative;width:56px;height:200px;color:var(--ink)}
+.fader svg{position:absolute;inset:0;opacity:.72}
+.fader::before{content:'';position:absolute;left:25px;top:10px;width:6px;height:180px;border-radius:3px;background:linear-gradient(90deg,#050505,#1c1b19);box-shadow:inset 1px 2px 2px #000,1px 1px 0 var(--filo),-1px -1px 0 rgba(0,0,0,.28)}
+.fader::after{content:'';position:absolute;left:-17px;bottom:calc(var(--v,0)*150px - 20px);width:90px;height:90px;background:url(piezas/fader.webp) 0 0/90px 90px;pointer-events:none}
+.fader input{position:absolute;inset:0;appearance:none;-webkit-appearance:none;writing-mode:vertical-lr;direction:rtl;width:100%;height:100%;margin:0;background:none;opacity:0;cursor:grab;z-index:1}
+.fader input::-webkit-slider-thumb{-webkit-appearance:none;width:56px;height:50px}.fader input::-moz-range-thumb{width:56px;height:50px;border:0}
+
+/* --- Ventanas de aviso retroiluminadas: imagen de 160x120 con margen de 10px; corte a 22px --- */
+.aviso{position:relative;isolation:isolate;border:0;background:none;cursor:pointer;min-height:92px;padding:12px;text-align:left;font:600 14px/1.25 var(--letra);color:#180602}
+.aviso::before{content:'';position:absolute;inset:-10px;border:22px solid transparent;border-image:url(piezas/lente_rojo.webp) 44 fill;z-index:-1;pointer-events:none}
+.aviso.ambar::before{border-image-source:url(piezas/lente_ambar.webp)}.aviso.verde::before{border-image-source:url(piezas/lente_verde.webp)}
+.aviso::after{content:'';position:absolute;inset:4px;border-radius:3px;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 62% at 50% 46%,rgba(255,238,205,.34),transparent 70%),radial-gradient(ellipse,transparent 45%,rgba(60,14,0,.15)),linear-gradient(rgba(255,196,160,.17),rgba(255,196,160,.17))}
+.aviso b{display:block;margin-bottom:4px;font-size:25px;line-height:1;font-weight:600}
+.mesa .aviso[aria-pressed=true],.apagado .aviso{color:#cbc5b7}
+.mesa .aviso[aria-pressed=true]::before,.apagado .aviso::before{border-image-source:url(piezas/lente_off.webp)}
+.mesa .aviso[aria-pressed=true]::after,.apagado .aviso::after{background:linear-gradient(140deg,rgba(255,255,255,.07),transparent 50%)}
+
+/* --- Medidor de aguja (dentro de .marco). --a = angulo, -40..40deg --- */
+.medidor{position:relative;height:212px;border-radius:5px;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 50% 70%,#f0e7cf,#e0d4b4 70%,#cbbd98)}
+.medidor>div:first-child{position:absolute;left:50%;top:0;width:300px;height:212px;margin-left:-150px}
+.medidor u,.medidor i{position:absolute;transform-origin:50% 100%;transform:rotate(var(--a,-40deg));transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+.medidor u{left:155px;top:64px;width:2px;height:157px;background:rgba(50,34,10,.42);filter:blur(1.6px)}     /* sombra de la aguja, separada: hay aire entre aguja y esfera */
+.medidor i{left:149.2px;top:55px;width:1.6px;height:159px;background:linear-gradient(90deg,#3a352c,#0d0b08)}
+.medidor footer{position:absolute;left:0;right:0;bottom:0;height:52px;padding:0 18px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(#45433e,#2a2926 7%,#1b1a18);box-shadow:0 -1px 0 rgba(0,0,0,.45),0 -5px 8px rgba(50,34,10,.28);color:#ddd7c9;font-size:13px;font-weight:500}
+.medidor footer b{font-size:18px;font-weight:600}
+
+button:focus-visible,.fader:has(input:focus-visible){outline:2px solid #2f6fb5;outline-offset:3px;border-radius:8px}
+.perilla:has(input:focus-visible),.boton:focus-visible{outline:2px solid #2f6fb5;outline-offset:4px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
