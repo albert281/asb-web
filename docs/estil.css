@@ -14,7 +14,7 @@ html{scroll-behavior:smooth}
 /* dial i lector */
 .m-dial{flex:999 1 560px}.m-lcd{flex:1 1 250px}
 .dial{height:112px;border-radius:5px;position:relative;overflow:hidden;background:radial-gradient(ellipse 80% 130% at 50% 45%,#f6dca6,#e2b565 62%,#a8752f);color:#2a1705}
-.dial .ratlles{position:absolute;left:6%;right:6%;top:62px;height:18px;border-top:1.5px solid #2a1705;background:repeating-linear-gradient(90deg,#2a1705 0 1px,transparent 1px calc((100% - 1px)/36)) 0 0/100% 9px no-repeat}
+.dial .ratlles{position:absolute;left:6%;right:6%;top:62px;height:18px;border-top:1.5px solid #2a1705;background:repeating-linear-gradient(90deg,#2a1705 0 1px,transparent 1px calc((100% - 1px)/42)) 0 0/100% 9px no-repeat}
 .dial ol{list-style:none;margin:0;padding:0}
 .dial li{position:absolute;top:24px;transform:translateX(-50%);font-size:14px;font-weight:600;text-align:center}
 .dial li::after{content:'';position:absolute;left:50%;top:38px;width:2px;height:18px;margin-left:-1px;background:#2a1705}
@@ -64,7 +64,7 @@ html{scroll-behavior:smooth}
 /* frontal */
 .frontal{padding:24px clamp(16px,3vw,34px)}.frontal .fila{align-items:center;gap:26px 40px}
 .sint{text-align:center;padding:0 14px 6px}.sint .rotulo{margin-top:16px}
-.emissores{flex:1 1 420px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.emissores{flex:1 1 420px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .emissores .tecla{justify-content:flex-start}
 .mobil{display:none!important}
 .peu{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;font-size:13px;font-weight:500}.peu p{margin:0}.peu a{color:inherit}
@@ -77,7 +77,7 @@ html{scroll-behavior:smooth}
  .tecles{grid-template-columns:repeat(2,minmax(0,1fr))}.tecles.anys{grid-template-columns:repeat(3,minmax(0,1fr))}
  .tecla{padding:8px 10px;gap:9px}
  .emissores{flex-basis:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
- .mobil{display:flex!important;grid-column:1/-1;justify-content:center!important}
+ .mobil{display:flex!important;justify-content:center!important}.escriptori{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 /* clip i no hidden: amb hidden, la taula es podia desplaçar per dins en prémer una tecla */
@@ -92,3 +92,4 @@ html{scroll-behavior:smooth}
  .retrat{position:static;display:block;width:calc(100% + 40px);height:270px;margin:-26px -20px 18px;object-position:50% 12%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
  #inici .pista>:not(.retrat){max-width:none}
 }
+@media(min-width:701px) and (max-width:1020px){.emissores{grid-template-columns:repeat(2,minmax(0,1fr))}}
